@@ -22,7 +22,7 @@
     $("loansList").appendChild(node);
   }
 
-  function render(result, years) {
+  function render(result, years, input) {
     const r = result.last;
     $("emptyState").hidden = true;
     $("resultsContent").hidden = false;
@@ -55,7 +55,7 @@
     event.preventDefault();
     const input = window.WealthCalculations.readInputs();
     const result = window.WealthCalculations.simulate(input);
-    render(result, input.years);
+    render(result, input.years, input);
     if (result.loans.some(l => l.emi > 0 && l.emi <= l.balance * l.annualRate / 1200)) {
       alert("At least one loan EMI does not cover the estimated monthly interest. Its balance may increase. Please review the EMI and interest rate.");
     }
