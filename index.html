@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WealthTrack India — estimate your future wealth, investments, property equity and liabilities.">
+  <title>WealthTrack India | Personal Wealth Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="WealthTrack India home">
+      <span class="brand-mark">W</span><span>WealthTrack <b>India</b></span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy"><span class="privacy-dot"></span> Calculations stay in your browser</span>
+      <button id="resetBtn" class="button button-quiet" type="button">Reset inputs</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR FINANCIAL FUTURE, MADE CLEAR</p>
+        <h1>Build a clearer picture<br><span>of your future wealth.</span></h1>
+        <p class="hero-copy">Bring your income, investments, property and loans together. Explore what your financial position could look like over time.</p>
+      </div>
+      <div class="hero-note">
+        <span class="note-icon">↗</span>
+        <div><b>Plan with assumptions.</b><br><small>Projections are estimates, not guaranteed returns or financial advice.</small></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="input-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR PROFILE</p><h2>Financial details</h2></div>
+          <span class="step-pill">01 / INPUTS</span>
+        </div>
+        <form id="financeForm">
+          <section class="form-section">
+            <h3><span class="section-icon">₹</span> Income & monthly cash flow</h3>
+            <div class="field-grid">
+              <label>Monthly take-home salary <span class="field-unit">₹</span><input id="salary" type="number" min="0" step="100" value="50000"></label>
+              <label>Annual salary growth <span class="field-unit">%</span><input id="salaryGrowth" type="number" min="0" max="50" step="0.5" value="8"></label>
+              <label>Monthly expenses <span class="field-unit">₹</span><input id="expenses" type="number" min="0" step="100" value="10000"></label>
+              <label>Annual expense inflation <span class="field-unit">%</span><input id="inflation" type="number" min="0" max="30" step="0.5" value="6"></label>
+              <label>Monthly cash savings <span class="field-unit">₹</span><input id="cashMonthly" type="number" min="0" step="100" value="2000"></label>
+              <label>Existing bank balance <span class="field-unit">₹</span><input id="cashExisting" type="number" min="0" step="100" value="0"></label>
+              <label>Bank savings interest <span class="field-unit">%</span><input id="cashRate" type="number" min="0" max="30" step="0.25" value="3"></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3><span class="section-icon">⌁</span> Investments</h3>
+            <p class="section-help">Enter monthly contributions and estimated annual returns. Existing values are optional.</p>
+            <div class="investment-card">
+              <div class="investment-title"><span class="investment-symbol sip">MF</span><div><b>Mutual funds / SIP</b><small>Monthly contribution</small></div></div>
+              <div class="field-grid">
+                <label>Monthly SIP <span class="field-unit">₹</span><input id="sipMonthly" type="number" min="0" value="5000"></label>
+                <label>Expected annual return <span class="field-unit">%</span><input id="sipRate" type="number" min="-50" max="50" step="0.5" value="12"></label>
+                <label>Existing mutual funds <span class="field-unit">₹</span><input id="sipExisting" type="number" min="0" value="0"></label>
+                <label>Annual SIP step-up <span class="field-unit">%</span><input id="sipStep" type="number" min="0" max="100" step="1" value="0"></label>
+              </div>
+            </div>
+            <div class="investment-card">
+              <div class="investment-title"><span class="investment-symbol stock">ST</span><div><b>Direct stocks</b><small>Monthly contribution</small></div></div>
+              <div class="field-grid">
+                <label>Monthly investment <span class="field-unit">₹</span><input id="stockMonthly" type="number" min="0" value="2000"></label>
+                <label>Expected annual return <span class="field-unit">%</span><input id="stockRate" type="number" min="-50" max="50" step="0.5" value="15"></label>
+                <label>Existing stock portfolio <span class="field-unit">₹</span><input id="stockExisting" type="number" min="0" value="0"></label>
+                <label>Annual contribution step-up <span class="field-unit">%</span><input id="stockStep" type="number" min="0" max="100" value="0"></label>
+              </div>
+            </div>
+            <div class="investment-card">
+              <div class="investment-title"><span class="investment-symbol ppf">PPF</span><div><b>Public Provident Fund</b><small>Annual contribution and current balance</small></div></div>
+              <div class="field-grid">
+                <label>Annual contribution <span class="field-unit">₹</span><input id="ppfAnnual" type="number" min="0" max="150000" value="0"></label>
+                <label>Assumed annual interest <span class="field-unit">%</span><input id="ppfRate" type="number" min="0" max="20" step="0.1" value="7.1"></label>
+                <label>Existing PPF balance <span class="field-unit">₹</span><input id="ppfExisting" type="number" min="0" value="0"></label>
+              </div>
+              <small class="inline-warning">Simplified annual-credit estimate. Actual PPF interest depends on monthly minimum balances, deposits and prevailing notified rates. Annual contribution is capped at ₹1.5 lakh in this planner.</small>
+            </div>
+            <div class="investment-card">
+              <div class="investment-title"><span class="investment-symbol nps">NPS</span><div><b>National Pension System</b><small>Monthly contribution</small></div></div>
+              <div class="field-grid">
+                <label>Monthly contribution <span class="field-unit">₹</span><input id="npsMonthly" type="number" min="0" value="0"></label>
+                <label>Expected annual return <span class="field-unit">%</span><input id="npsRate" type="number" min="-50" max="50" step="0.5" value="10"></label>
+                <label>Existing NPS corpus <span class="field-unit">₹</span><input id="npsExisting" type="number" min="0" value="0"></label>
+                <label>Annual contribution step-up <span class="field-unit">%</span><input id="npsStep" type="number" min="0" max="100" value="0"></label>
+              </div>
+              <small class="inline-warning">Corpus projection only. Tax benefits, annuity purchase, exit and withdrawal rules are not modelled.</small>
+            </div>
+            <div class="investment-card">
+              <div class="investment-title"><span class="investment-symbol epf">EPF</span><div><b>Employee Provident Fund</b><small>Employee + employer monthly contribution</small></div></div>
+              <div class="field-grid">
+                <label>Monthly total contribution <span class="field-unit">₹</span><input id="epfMonthly" type="number" min="0" value="0"></label>
+                <label>Assumed annual interest <span class="field-unit">%</span><input id="epfRate" type="number" min="0" max="20" step="0.1" value="8.25"></label>
+                <label>Existing EPF balance <span class="field-unit">₹</span><input id="epfExisting" type="number" min="0" value="0"></label>
+              </div>
+              <small class="inline-warning">Enter the total amount credited to your EPF account, not the full employer CTC contribution. Actual EPF interest is subject to notified rates and account rules.</small>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3><span class="section-icon">⌂</span> Property & other assets</h3>
+            <div class="field-grid">
+              <label>Current property market value <span class="field-unit">₹</span><input id="propertyValue" type="number" min="0" value="0"></label>
+              <label>Annual property appreciation <span class="field-unit">%</span><input id="propertyRate" type="number" min="-20" max="30" step="0.5" value="5"></label>
+              <label>Other assets (gold, deposits, etc.) <span class="field-unit">₹</span><input id="otherAssets" type="number" min="0" value="0"></label>
+              <label>Annual growth of other assets <span class="field-unit">%</span><input id="otherAssetsRate" type="number" min="-20" max="30" step="0.5" value="0"></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3><span class="section-icon">⌑</span> Loans & EMIs</h3>
+            <p class="section-help">Add a home loan, car loan or any other loan. Use the current outstanding principal.</p>
+            <div id="loansList"></div>
+            <button type="button" id="addLoanBtn" class="button button-outline button-small">＋ Add a loan</button>
+          </section>
+
+          <section class="form-section">
+            <h3><span class="section-icon">◷</span> Projection period</h3>
+            <div class="field-grid">
+              <label class="full-field">How many years ahead?
+                <select id="years">
+                  <option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option>
+                  <option value="10" selected>10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="25">25 years</option><option value="30">30 years</option>
+                </select>
+              </label>
+            </div>
+          </section>
+          <button class="button button-primary calculate-button" type="submit">Calculate my future wealth <span>→</span></button>
+          <p class="form-footnote">No account needed. Your entries are used only in this browser session and are not uploaded or saved.</p>
+        </form>
+      </aside>
+
+      <section class="results-panel" id="resultsPanel" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-illustration"><span>₹</span><i>↗</i></div>
+          <p class="eyebrow">YOUR PROJECTION AWAITS</p>
+          <h2>Your financial picture,<br>all in one place.</h2>
+          <p>Fill in your details and calculate to see your projected assets, liabilities and net worth.</p>
+          <div class="empty-points"><span>✓ Monthly projections</span><span>✓ Indian investment options</span><span>✓ Inflation-adjusted view</span></div>
+        </div>
+        <div id="resultsContent" hidden>
+          <div class="results-heading">
+            <div><p class="eyebrow">YOUR PROJECTED POSITION</p><h2>Future wealth overview</h2></div>
+            <span id="projectionLabel" class="step-pill">10 YEAR OUTLOOK</span>
+          </div>
+          <div class="networth-card">
+            <div><span class="metric-label">Projected net worth</span><span id="netWorth" class="networth-value">₹0</span><span id="realNetWorth" class="metric-sub">In today's money: ₹0</span></div>
+            <div class="networth-icon">↗</div>
+            <div class="networth-footer"><span>Assets minus liabilities</span><span id="netWorthChange"></span></div>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card"><span class="metric-label">Total assets</span><b id="totalAssets">₹0</b><small>Investments + cash + property</small></article>
+            <article class="metric-card"><span class="metric-label">Outstanding loans</span><b id="totalDebt">₹0</b><small>Estimated remaining principal</small></article>
+            <article class="metric-card"><span class="metric-label">Investment corpus</span><b id="investmentTotal">₹0</b><small>Market-linked and retirement funds</small></article>
+            <article class="metric-card"><span class="metric-label">Property equity</span><b id="propertyEquity">₹0</b><small>Property value less home loan</small></article>
+            <article class="metric-card"><span class="metric-label">Monthly cash flow</span><b id="monthlySurplus">₹0</b><small id="cashFlowNote">After listed expenses, investments and EMIs</small></article>
+          </div>
+          <article class="chart-card">
+            <div class="chart-heading"><div><h3>Net worth over time</h3><p>Projected assets less outstanding loans</p></div><span class="chart-tag">YEARLY</span></div>
+            <div class="chart-wrap"><canvas id="wealthChart"></canvas></div>
+          </article>
+          <div class="two-charts">
+            <article class="chart-card"><div class="chart-heading"><div><h3>Asset allocation</h3><p>At the end of your projection</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="allocationChart"></canvas></div><div id="allocationLegend" class="legend-list"></div></article>
+            <article class="chart-card"><div class="chart-heading"><div><h3>Assets vs liabilities</h3><p>How your balance sheet changes</p></div></div><div class="chart-wrap"><canvas id="balanceChart"></canvas></div></article>
+          </div>
+          <article class="chart-card">
+            <div class="chart-heading"><div><h3>Year-wise projection</h3><p>Estimated balances at the end of each year</p></div><button id="downloadCsv" class="button button-outline button-small" type="button">Download CSV ↓</button></div>
+            <div class="table-scroll"><table><thead><tr><th>Year</th><th>Investments</th><th>Cash</th><th>Property</th><th>Loans</th><th>Net worth</th><th>Today's value</th></tr></thead><tbody id="projectionRows"></tbody></table></div>
+          </article>
+          <div class="disclaimer"><b>Important:</b> This is an illustrative calculator, not financial, tax or investment advice. Returns, inflation, salary growth and property appreciation are assumptions, not guarantees. Taxes, fees, market volatility, PPF/EPF rule changes, NPS annuity and withdrawal rules, and loan rate resets are not fully modelled. Review assumptions and consult qualified professionals before making financial decisions.</div>
+        </div>
+      </section>
+    </div>
+    <footer><span>WealthTrack India</span><span>Built for clearer financial planning · <a href="https://pages.github.com/" target="_blank" rel="noopener">Hosted on GitHub Pages</a></span></footer>
+  </main>
+  <template id="loanTemplate">
+    <div class="loan-card">
+      <div class="loan-card-head"><label>Loan type<select class="loan-type"><option>Home loan</option><option>Car loan</option><option>Personal loan</option><option>Education loan</option><option>Other loan</option></select></label><button type="button" class="remove-loan" aria-label="Remove loan">×</button></div>
+      <div class="field-grid">
+        <label>Outstanding principal <span class="field-unit">₹</span><input class="loan-balance" type="number" min="0" value="0"></label>
+        <label>Annual interest rate <span class="field-unit">%</span><input class="loan-rate" type="number" min="0" max="50" step="0.1" value="8.5"></label>
+        <label>Monthly EMI <span class="field-unit">₹</span><input class="loan-emi" type="number" min="0" value="0"></label>
+        <label>Remaining tenure <span class="field-unit">months</span><input class="loan-tenure" type="number" min="1" value="120"></label>
+      </div>
+    </div>
+  </template>
+  <script src="js/calculations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
