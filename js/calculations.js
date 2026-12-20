@@ -27,7 +27,7 @@
       stockMonthly: money(get("stockMonthly")), stockRate: get("stockRate"), stockExisting: money(get("stockExisting")), stockStep: get("stockStep"),
       ppfAnnual: Math.min(150000, money(get("ppfAnnual"))), ppfRate: get("ppfRate"), ppfExisting: money(get("ppfExisting")),
       npsMonthly: money(get("npsMonthly")), npsRate: get("npsRate"), npsExisting: money(get("npsExisting")), npsStep: get("npsStep"),
-      epfMonthly: money(get("epfMonthly")), epfRate: get("epfRate"), epfExisting: money(get("epfExisting")),
+      epfMonthly: money(get("epfMonthly")), epfRate: 8.25, epfExisting: money(get("epfExisting")),
       propertyValue: money(get("propertyValue")), propertyRate: get("propertyRate"),
       otherAssets: money(get("otherAssets")), otherAssetsRate: get("otherAssetsRate"),
       years: Math.max(1, Math.min(30, Math.floor(get("years") || 10))), loans

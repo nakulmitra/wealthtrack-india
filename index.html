@@ -99,10 +99,10 @@
               <div class="investment-title"><span class="investment-symbol epf">EPF</span><div><b>Employee Provident Fund</b><small>Employee + employer monthly contribution</small></div></div>
               <div class="field-grid">
                 <label>Monthly total contribution <span class="field-unit">₹</span><input id="epfMonthly" type="number" min="0" value="0"></label>
-                <label>Assumed annual interest <span class="field-unit">%</span><input id="epfRate" type="number" min="0" max="20" step="0.1" value="8.25"></label>
+                <label>Government-notified annual interest <span class="field-unit">%</span><input id="epfRate" type="number" value="8.25" readonly aria-readonly="true"></label>
                 <label>Existing EPF balance <span class="field-unit">₹</span><input id="epfExisting" type="number" min="0" value="0"></label>
               </div>
-              <small class="inline-warning">Enter the total amount credited to your EPF account, not the full employer CTC contribution. Actual EPF interest is subject to notified rates and account rules.</small>
+              <small class="inline-warning">Enter the total amount credited to your EPF account, not the full employer CTC contribution. The calculator uses the configured EPF rate of 8.25%. Update this rate when the government notifies a new financial-year rate; actual crediting follows EPFO rules.</small>
             </div>
           </section>
 
