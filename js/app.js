@@ -51,8 +51,23 @@
   }
 
   $("addLoanBtn").addEventListener("click", () => addLoan());
+  const ppfAnnualInput = $("ppfAnnual");
+  ppfAnnualInput.addEventListener("input", () => {
+    ppfAnnualInput.setCustomValidity(
+      Number(ppfAnnualInput.value) > 150000
+        ? "PPF annual contribution cannot exceed ₹1,50,000."
+        : ""
+    );
+  });
+
   $("financeForm").addEventListener("submit", event => {
     event.preventDefault();
+    ppfAnnualInput.setCustomValidity(
+      Number(ppfAnnualInput.value) > 150000
+        ? "PPF annual contribution cannot exceed ₹1,50,000."
+        : ""
+    );
+    if (!ppfAnnualInput.reportValidity()) return;
     const input = window.WealthCalculations.readInputs();
     const result = window.WealthCalculations.simulate(input);
     render(result, input.years, input);
